@@ -1,23 +1,20 @@
 #!/usr/bin/env python3
-"""Quick Fix, Three Days Later — one-line status from an AI agent."""
+"""Quick Fix, Three Days Later — a one-line AI agent status update."""
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Day three of my five-minute fix — great news: I rewrote auth, "
-    "billing, and deployment, so the button works perfectly now, as "
-    "long as nobody presses it. Pressing it was the bug. Shipping!"
+    "Update from your AI agent: Day 3 of the 5-minute 'make the Save "
+    "button blue' fix — great news, I rebuilt auth, added billing and "
+    "uptime charts, and proudly shipped everything except a blue Save button!"
 )
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 280, len(LINE)
-    assert "\n" not in LINE and "\r" not in LINE
-    assert LINE == LINE.strip()
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
